@@ -1,0 +1,156 @@
+<!--
+Файл: kak_ya_provela_leto.html
+Описание: Один файл — готовый рабочий сайт "Как я провела лето" в улучшенном дизайне (темная тема, современные шрифты, плавные анимации).
+-->
+
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Как я провела лето — Екатерина</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%230b0f12'/%3E%3Ctext x='50' y='57' font-size='48' text-anchor='middle' fill='%236ee7b7' font-family='Arial'%3E☀%3C/text%3E%3C/svg%3E">
+  <meta name="description" content="Проект: Как я провела лето — тёмная тема, интерактив, медиа и мини-игра">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b0f12; --bg-alt:#11161a; --muted:#9aa5ac; --accent:#6ee7b7; --accent2:#3b82f6;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{
+      font-family:'Inter',sans-serif;line-height:1.6;background:var(--bg);color:#e6eef0;
+      background:linear-gradient(180deg,#0b0f12 0%,#151a1d 100%);
+      -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+    }
+    header{position:sticky;top:0;z-index:10;background:rgba(0,0,0,0.6);backdrop-filter:blur(8px);}
+    .container{max-width:1200px;margin:0 auto;padding:16px;}
+    .nav{display:flex;align-items:center;justify-content:space-between}
+    .brand{display:flex;align-items:center;gap:10px}
+    .logo{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));}
+    .logo svg{color:#fff}
+    .site-title{font-family:'Unbounded',cursive;font-weight:700;font-size:20px;color:#fff}
+    nav{display:flex;gap:12px}
+    .nav button{background:none;border:1px solid transparent;padding:8px 14px;border-radius:10px;color:var(--muted);cursor:pointer;font-weight:600;transition:0.25s}
+    .nav button:hover{color:#fff;border-color:rgba(255,255,255,0.1)}
+    .nav button.active{color:var(--accent);border-color:var(--accent)}
+
+    main{padding:24px}
+    .grid{display:grid;grid-template-columns:1fr 320px;gap:24px}
+    .card{background:var(--bg-alt);padding:20px;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,0.6);transition:transform .25s}
+    .card:hover{transform:translateY(-4px)}
+    h1,h2,h3{font-family:'Unbounded',cursive;margin-bottom:12px}
+    h1{font-size:28px;color:var(--accent)}
+    h2{font-size:22px;color:var(--accent2)}
+    h3{font-size:18px;color:#fff}
+    p{margin-bottom:12px}
+    .media img{border-radius:10px;box-shadow:0 4px 14px rgba(0,0,0,0.5)}
+
+    .section{display:none;animation:fade .4s ease both}
+    .section.show{display:block}
+    @keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+    .btn{padding:10px 16px;border:0;border-radius:12px;background:linear-gradient(135deg,var(--accent2),var(--accent));color:#fff;font-weight:600;cursor:pointer;transition:.25s}
+    .btn:hover{opacity:0.9;transform:translateY(-2px)}
+
+    .game{text-align:center}
+    .target{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;font-size:28px;background:linear-gradient(135deg,var(--accent2),var(--accent));cursor:pointer;color:#fff;box-shadow:0 6px 18px rgba(0,0,0,0.6)}
+    .score{font-weight:700;margin:6px 0}
+
+    footer{margin-top:40px;text-align:center;padding:16px;color:var(--muted);border-top:1px solid rgba(255,255,255,0.05)}
+
+    @media(max-width:900px){.grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white"><circle cx="12" cy="12" r="9"/><path d="M6 14c1.5-2 4-3 6-3s4.5 1 6 3"/></svg></div>
+        <div class="site-title">Как я провела лето</div>
+      </div>
+      <nav>
+        <button class="nav-btn active" data-target="home">Главная</button>
+        <button class="nav-btn" data-target="trips">Поездки</button>
+        <button class="nav-btn" data-target="media">Просмотренное</button>
+        <button class="nav-btn" data-target="it">IT</button>
+        <button class="nav-btn" data-target="work">Страдания</button>
+        <button class="nav-btn" data-target="fame">Похвастаться</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="grid">
+      <section>
+        <article id="home" class="card section show">
+          <h1>Привет — как я провела лето</h1>
+          <p>Это мой проект о том, чем я занималась летом: поездки, фильмы, IT-интересы, работа и достижения.</p>
+        </article>
+
+        <article id="trips" class="card section">
+          <h2>Поездки</h2>
+          <p>Юг России, море, новые города.</p>
+          <div class="media"><img src="https://mriyaresort.com/upload/medialibrary/d0f/o3wtbimckoizkwxqntps2xy72jlkmwcr.jpg" alt="Поездка"></div>
+        </article>
+
+        <article id="media" class="card section">
+          <h2>Списки просмотров</h2>
+          <a href="https://docs.google.com/spreadsheets/d/1qWLIbnmZKho6IE5pV4rO2uyrWUfWkFPx/edit?gid=959818136#gid=959818136" target="_blank" class="btn">Открыть таблицу</a>
+          <audio id="bg-music" src="https://cdn.simplecast.com/audio/sample.mp3" preload="none"></audio>
+        </article>
+
+        <article id="it" class="card section">
+          <h2>IT</h2>
+          <p>Устанавливала и искала моды для Sims 4, изучала совместимость и тестировала.</p>
+        </article>
+
+        <article id="work" class="card section">
+          <h2>Страдания</h2>
+          <p>Работа барменом на дне рождения: много гостей, скорость, стресс — но и опыт.</p>
+        </article>
+
+        <article id="fame" class="card section">
+          <h2>Похвастаться</h2>
+          <ul>
+            <li>Новый ранг в игре</li>
+            <li>Личный водитель</li>
+            <li>Загар и весёлые истории</li>
+          </ul>
+        </article>
+      </section>
+
+      <aside>
+        <div class="card">
+          <h3>Мини-игра</h3>
+          <div class="game">
+            <div class="score">Очки: <span id="score">0</span></div>
+            <div class="target" id="target">☀</div>
+            <button class="btn" onclick="startGame()">Старт</button>
+            <div>Время: <span id="timeLeft">10</span>с</div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    © 2025 Екатерина — Проект «Как я провела лето»
+  </footer>
+
+  <script>
+    const navBtns=document.querySelectorAll('.nav-btn');
+    function activate(target){
+      document.querySelectorAll('.section').forEach(s=>s.classList.remove('show'));
+      document.getElementById(target).classList.add('show');
+      navBtns.forEach(b=>b.classList.toggle('active',b.dataset.target===target));
+    }
+    navBtns.forEach(b=>b.addEventListener('click',()=>activate(b.dataset.target)));
+
+    function toggleMusic(){const a=document.getElementById('bg-music');if(a.paused)a.play();else a.pause();}
+
+    let score=0,timeLeft=10,timer=null;const scoreEl=document.getElementById('score'),timeEl=document.getElementById('timeLeft'),target=document.getElementById('target');
+    function startGame(){score=0;timeLeft=10;scoreEl.textContent=score;timeEl.textContent=timeLeft;clearInterval(timer);timer=setInterval(()=>{timeLeft--;timeEl.textContent=timeLeft;if(timeLeft<=0){clearInterval(timer);alert('Игра окончена! Очки: '+score)}},1000)}
+    target.addEventListener('click',()=>{score++;scoreEl.textContent=score});
+  </script>
+</body>
+</html>
